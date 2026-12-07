@@ -1,0 +1,16 @@
+bin/
+obj/
+node_modules/
+dist/
+TestResults/
+data/*
+!data/.gitkeep
+data/app.db
+data/app.db-shm
+data/app.db-wal
+.env
+.vs/
+.idea/
+*.user
+.DS_Store
+*.zip
