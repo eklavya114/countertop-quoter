@@ -1,0 +1,463 @@
+/* ── Design tokens ── */
+:root {
+  --bg:          #0a0a0a;
+  --surface:     #111111;
+  --surface-2:   #161616;
+  --elevated:    #1c1c1c;
+  --border:      #2a2a2a;
+  --border-2:    #333333;
+  --green:       #1DB954;
+  --green-dim:   #17943f;
+  --green-glow:  rgba(29,185,84,0.12);
+  --white:       #ffffff;
+  --text-1:      #f1f1f1;
+  --text-2:      #a0a0a0;
+  --text-3:      #5a5a5a;
+  --red:         #e05252;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top nav ── */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.app-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+.app-title:hover { opacity: 0.85; }
+
+/* ── Page shell ── */
+main { max-width: 1360px; margin: 0 auto; padding: 36px 28px; }
+
+/* ── Typography ── */
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+h2 { font-size: 18px; font-weight: 600; color: var(--white); margin: 0 0 12px; }
+h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin: 0 0 12px;
+}
+p { color: var(--text-2); margin: 0; }
+.muted { color: var(--text-2); font-size: 13px; }
+a { color: var(--green); text-decoration: none; }
+a:hover { opacity: 0.8; }
+
+/* ── Buttons ── */
+button, .button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 500px;
+  padding: 9px 22px;
+  transition: all 0.15s ease;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--elevated);
+  color: var(--text-1);
+}
+.button, button.primary, .save-bar > button {
+  background: var(--green);
+  color: #000;
+}
+.button:hover, button.primary:hover, .save-bar > button:hover {
+  background: #22d460;
+  box-shadow: 0 0 0 4px var(--green-glow);
+}
+button:disabled, .save-bar > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+button.danger {
+  background: transparent;
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+}
+button.danger:hover { color: var(--red); border-color: var(--red); background: rgba(224,82,82,0.06); }
+
+/* ── Inputs / Selects ── */
+input, select, textarea {
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 12px;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0a0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+select option { background: var(--elevated); color: var(--text-1); }
+
+.controls-pane select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 12px 0;
+}
+.form { display: grid; gap: 4px; max-width: 420px; }
+.form label { margin-top: 16px; }
+.form label:first-child { margin-top: 0; }
+
+.errors { color: var(--red); background: rgba(224,82,82,0.08); border: 1px solid rgba(224,82,82,0.3); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 16px; }
+
+/* ── Jobs list ── */
+.jobs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.jobs-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+tbody tr { transition: background 0.1s; }
+tbody tr:hover { background: var(--elevated); }
+tbody td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 14px;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody td a { color: var(--white); font-weight: 500; }
+tbody td a:hover { color: var(--green); opacity: 1; }
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text-3);
+}
+
+/* ── New job form ── */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  max-width: 460px;
+  margin-top: 12px;
+}
+.form-card h1 { margin-bottom: 6px; }
+.form-actions { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
+
+/* ── Job page ── */
+.job-header {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.job-header-left { display: flex; flex-direction: column; gap: 4px; }
+.job-breadcrumb { font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
+.job-breadcrumb a { color: var(--text-3); }
+.job-breadcrumb a:hover { color: var(--text-2); opacity: 1; }
+.material-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 500px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  width: fit-content;
+}
+.material-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: block;
+}
+
+/* ── 3-column tool layout ── */
+.job-tool {
+  display: grid;
+  grid-template-columns: 1fr 268px 210px;
+  gap: 14px;
+  align-items: start;
+  padding: 20px;
+}
+
+/* ── Panel base ── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.panel-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Canvas pane ── */
+.counter-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: #080808;
+}
+
+/* ── Controls pane (ShapeControls) ── */
+.shape-type-buttons {
+  display: flex;
+  gap: 4px;
+  background: var(--elevated);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+.shape-type-buttons button {
+  flex: 1;
+  padding: 7px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  background: transparent;
+  color: var(--text-3);
+  border: none;
+}
+.shape-type-buttons button:hover { color: var(--text-2); background: var(--surface-2); }
+.shape-type-buttons button.active {
+  background: var(--green);
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+.controls-section {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.controls-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.leg-dims { display: flex; gap: 10px; }
+.leg-dims > div { flex: 1; }
+
+.sink-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.sink-row select {
+  flex: 1;
+  margin-bottom: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  font-size: 13px;
+}
+.sink-row select:focus { box-shadow: none; border: none; }
+.sink-fee {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+  min-width: 40px;
+  text-align: right;
+}
+.add-sink-btn {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px dashed var(--border-2);
+  color: var(--text-3);
+  padding: 9px;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+  transition: all 0.15s;
+  justify-content: center;
+}
+.add-sink-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-glow);
+}
+
+/* ── Price pane ── */
+.price-pane { position: sticky; top: 76px; }
+
+.price-lines { list-style: none; margin: 0; padding: 0; }
+
+.price-card .line-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.price-card .line-item:first-child { padding-top: 0; }
+.price-card .line-item span:first-child { color: var(--text-2); flex: 1; line-height: 1.4; }
+.price-card .line-item span:last-child { color: var(--text-1); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-card .total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  margin-top: 4px;
+}
+.price-card .total-row span:first-child {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.price-card .total-row span:last-child {
+  font-size: 26px;
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+.price-empty {
+  color: var(--text-3);
+  font-size: 13px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* ── Job canvas wrap ── */
+.job-canvas-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ── Save bar ── */
+.save-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.saved-confirm { color: var(--green); font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
+.save-error { color: var(--red); font-size: 12px; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .job-tool { grid-template-columns: 1fr 260px; }
+  .price-pane { grid-column: 1 / -1; position: static; }
+}
+@media (max-width: 700px) {
+  .job-tool { grid-template-columns: 1fr; }
+  main { padding: 20px 16px; }
+}
